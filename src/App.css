@@ -60,3 +60,11 @@ p{
   font-weight: bold;
   
 }
+.quick-toggle-btn{
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}

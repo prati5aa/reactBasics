@@ -1,11 +1,13 @@
-import React, { useEffect, useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import { MdOutlineWbSunny } from "react-icons/md";
+import ThemeContext from './hook/themeContext';
 
 
 const Counter = () => {
     const [savedCount, setSavedCount]=useState(0)
     const [count, setCount]=useState(0);
-    const [theme, setTheme]=useState("light");
+   
+   const  {theme, setTheme}=useContext(ThemeContext)
 
     const themeSwitcher=()=>{
         if(theme==="light"){
@@ -36,7 +38,7 @@ const Counter = () => {
   return (
         <div>
             <div >
-                <button onClick={themeSwitcher}> <MdOutlineWbSunny /> </button>
+                <button className='quick-toggle-btn' onClick={themeSwitcher}> <MdOutlineWbSunny /> </button>
             </div>
       <button onClick={increment}> + </button>
       <p> 
