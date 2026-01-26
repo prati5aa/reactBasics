@@ -1,12 +1,13 @@
 import React, { useContext, useEffect, useState } from 'react'
 import { MdOutlineWbSunny } from "react-icons/md";
 import ThemeContext from './hook/themeContext';
+import DataContext from './hook/dataContext';
 
 
 const Counter = () => {
     const [savedCount, setSavedCount]=useState(0)
     const [count, setCount]=useState(0);
-   
+   const {name, setName}=useContext(DataContext);
    const  {theme, setTheme}=useContext(ThemeContext)
 
     const themeSwitcher=()=>{
@@ -46,7 +47,7 @@ const Counter = () => {
         </p>
       <button onClick={decrement}> - </button>
         <br/>
-      <button onClick={remember}> remember </button>
+      <button onClick={remember}> {name} </button>
       <p>{savedCount}</p>
 
     </div>
